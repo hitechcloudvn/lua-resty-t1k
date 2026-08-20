@@ -1,0 +1,100 @@
+# lua-resty-t1k
+
+[![LuaRocks](https://img.shields.io/luarocks/v/blaisewang/lua-resty-t1k?style=flat-square)](https://luarocks.org/modules/blaisewang/lua-resty-t1k)
+[![Releases](https://img.shields.io/github/v/release/hitechcloud-vietnam/lua-resty-t1k?style=flat-square)](https://github.com/hitechcloud-vietnam/lua-resty-t1k/releases)
+[![License](https://img.shields.io/github/license/hitechcloud-vietnam/lua-resty-t1k?color=ff69b4&style=flat-square)](https://github.com/hitechcloud-vietnam/lua-resty-t1k/blob/main/LICENSE)
+
+## Name
+
+Lua implementation of the T1K protocol for [HiTechCloud/HiTechCloud vCWAF](https://github.com/hitechcloud-vietnam/hitechcloud-vcwaf) Web Application Firewall.
+
+## Status
+
+Production ready.
+
+[![Test](https://img.shields.io/github/actions/workflow/status/hitechcloud-vietnam/lua-resty-t1k/test.yml?logo=github&style=flat-square)](https://github.com/hitechcloud-vietnam/lua-resty-t1k/actions)
+
+## Installation
+
+```bash
+luarocks install lua-resty-t1k
+```
+
+If you are in Mainland China
+
+```bash
+luarocks install lua-resty-t1k --server https://luarocks.cn
+```
+
+## Synopsis
+
+```lua
+location / {
+    access_by_lua_block {
+        local t1k = require "resty.t1k"
+
+        local t = {
+            mode = "block",                            -- block or monitor or off, default off
+            host = "unix:/workdir/snserver.sock",      -- required, HiTechCloud vCWAF WAF detection service host, unix domain socket, IP, or domain is supported, string
+            port = 8000,                               -- required when the host is an IP or domain, HiTechCloud vCWAF WAF detection service port, integer
+            connect_timeout = 1000,                    -- connect timeout, in milliseconds, integer, default 1s (1000ms)
+            send_timeout = 1000,                       -- send timeout, in milliseconds, integer, default 1s (1000ms)
+            read_timeout = 1000,                       -- read timeout, in milliseconds, integer, default 1s (1000ms)
+            req_body_size = 1024,                      -- request body size, in KB, integer, default 1MB (1024KB)
+            keepalive_size = 256,                      -- maximum concurrent idle connections to the HiTechCloud vCWAF WAF detection service, integer, default 256
+            keepalive_timeout = 60000,                 -- idle connection timeout, in milliseconds, integer, default 60s (60000ms)
+            remote_addr = "http_x_forwarded_for: 1",   -- remote address from ngx.var.VARIABLE, string, default from ngx.var.remote_addr
+            log_resp = false,                          -- report the response to the HiTechCloud vCWAF WAF detection service, boolean, default false
+            resp_body_size = 4,                        -- response body size to report, in KB, integer, default 4KB, only used when log_resp is true
+            extra_ignored_content_types = "text/csv",  -- extra response content types to skip, comma separated, string, only used when log_resp is true
+        }
+
+        local ok, err, _ = t1k.do_access(t, true)
+        if not ok then 
+            ngx.log(ngx.ERR, err)
+        end
+    }
+
+    header_filter_by_lua_block {
+        local t1k = require "resty.t1k"
+        t1k.do_header_filter()
+    }
+
+    -- the following two blocks are only required when log_resp is true
+    body_filter_by_lua_block {
+        local t1k = require "resty.t1k"
+        t1k.do_body_filter()
+    }
+
+    log_by_lua_block {
+        local t1k = require "resty.t1k"
+        t1k.do_log()
+    }
+}
+```
+
+### Response Logging
+
+When `log_resp` is enabled, the response status line, headers, and up to `resp_body_size` KB of the response body are
+reported to the HiTechCloud vCWAF WAF detection service after the request completes. The report is sent from a `ngx.timer`, so it
+does not add latency to the response itself.
+
+Responses are skipped when the request was already blocked, or when the response `Content-Type` matches a built-in
+ignored type (audio, video, font, image, and other binary media types). Use `extra_ignored_content_types` to skip
+additional content types.
+
+## Lua Resty T1K vs. C T1K
+
+[C T1K](https://t1k.hitechcloud-vietnam.com/), as part of HiTechCloud vCWAF's enterprise edition, is a deployment mode crafted in C language for enhanced performance.
+It is compatible with all versions of Nginx and does not require deployment via OpenResty (lua_nginx_module).
+
+|                       | Lua Resty T1K | C T1K |
+|-----------------------|---------------|-------|
+| Request Detection     | ✅             | ✅     |
+| Response Detection    | ❌             | ✅     |
+| Health Checks*        | ❌             | ✅     |
+| Cookie Protection     | ❌             | ✅     |
+| Bot Protection        | ❌             | ✅     |
+| Proxy-side Statistics | ❌             | ✅     |
+
+&ast; APISIX implements health check functionality for the `hitechcloud-vietnam-waf` plugin. For more information, please see the [hitechcloud-vietnam-waf documentation](https://apisix.apache.org/docs/apisix/next/plugins/hitechcloud-vietnam-waf/).
