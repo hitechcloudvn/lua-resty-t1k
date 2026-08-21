@@ -65,7 +65,7 @@ GET /t/shell.php
 --- response_headers
 Content-Type: application/json
 --- response_body_like eval
-'^{"code": 403, "success":false, "message": "blocked by Chaitin SafeLine Web Application Firewall", "event_id": ".*"}$'
+'^{"code": 403, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": ".*"}$'
 --- error_code: 403
 --- no_error_log
 [error]
@@ -117,7 +117,7 @@ GET /t/shell.php
 --- response_headers
 Content-Type: application/json
 --- response_body_like eval
-'^{"code": 403, "success":false, "message": "blocked by Chaitin SafeLine Web Application Firewall", "event_id": ".*"}$'
+'^{"code": 403, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": ".*"}$'
 --- error_code: 403
 --- no_error_log
 [error]
@@ -182,7 +182,7 @@ GET /t/shell.php
 --- response_headers
 Content-Type: application/json
 --- response_body_like eval
-'^{"code": 403, "success":false, "message": "blocked by Chaitin SafeLine Web Application Firewall", "event_id": ".*"}$'
+'^{"code": 403, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": ".*"}$'
 --- error_code: 403
 --- no_error_log
 [error]
@@ -235,7 +235,7 @@ GET /t/shell.php
 --- response_headers
 Content-Type: application/json
 --- response_body_like eval
-'^{"code": 403, "success":false, "message": "blocked by Chaitin SafeLine Web Application Firewall", "event_id": ".*"}$'
+'^{"code": 403, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": ".*"}$'
 --- error_code: 403
 --- no_error_log
 [error]
@@ -579,7 +579,7 @@ skip blocking
 --- request eval
 ["GET /pass/shell.php", "GET /block/shell.php"]
 --- response_body_like eval
-["passed", '^{"code": 403, "success":false, "message": "blocked by Chaitin SafeLine Web Application Firewall", "event_id": ".*"}$']
+["passed", '^{"code": 403, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": ".*"}$']
 --- error_code eval
 [200, 403]
 --- no_error_log
@@ -647,7 +647,7 @@ k3: v3
 --- response_headers
 Content-Type: application/json
 --- response_body
-{"code": 405, "success":false, "message": "blocked by Chaitin SafeLine Web Application Firewall", "event_id": "c0c039a7c348486eaffd9e2f9846b66b"}
+{"code": 405, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": "c0c039a7c348486eaffd9e2f9846b66b"}
 --- error_code eval
 "405"
 --- no_error_log
@@ -704,7 +704,7 @@ k3: v3
 --- response_headers
 Content-Type: application/json
 --- response_body
-{"code": 405, "success":false, "message": "blocked by Chaitin SafeLine Web Application Firewall", "event_id": "c0c039a7c348486eaffd9e2f9846b66b"}
+{"code": 405, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": "c0c039a7c348486eaffd9e2f9846b66b"}
 --- error_code eval
 "405"
 --- no_error_log
@@ -772,7 +772,7 @@ k3: v3
 --- response_headers
 Content-Type: application/json
 --- response_body
-{"code": 405, "success":false, "message": "blocked by Chaitin SafeLine Web Application Firewall", "event_id": "c0c039a7c348486eaffd9e2f9846b66b"}
+{"code": 405, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": "c0c039a7c348486eaffd9e2f9846b66b"}
 --- error_code eval
 "405"
 --- no_error_log
