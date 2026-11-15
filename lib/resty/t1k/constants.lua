@@ -47,7 +47,7 @@ t.NGX_HTTP_HEADER_PREFIX = "http_"
 
 t.BLOCK_CONTENT_TYPE = "application/json"
 t.BLOCK_CONTENT_FORMAT = [[
-{"code": %s, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": "%s"}]]
+{"code": %s, "success":false, "message": "blocked by HiTechCloud vCWAF Web Application Firewall", "event_id": "%s"}]]
 
 t.HTTP_STATUS_TEXT = {
     -- 1xx

@@ -1,18 +1,18 @@
 package = "lua-resty-t1k"
 version = "1.1.0-0"
 source = {
-    url = "git://github.com/hitechcloud-vietnam/lua-resty-t1k",
+    url = "https://github.com/hitechcloudvn/lua-resty-t1k",
     tag = "v1.1.0"
 }
 
 description = {
-    summary = "Lua implementation of the T1K protocol for HiTechCloud HiTechCloud vCWAF Web Application Firewall",
+    summary = "Lua implementation of the T1K protocol for HiTechCloud vCWAF Web Application Firewall",
     detailed = [[
-      Check https://waf-ce.hitechcloud-vietnam.cn/ for more information about HiTechCloud HiTechCloud vCWAF Web Application Firewall.
+      Check https://waf-ce.hitechcloud.vn/ for more information about HiTechCloud vCWAF Web Application Firewall.
     ]],
-    homepage = "https://github.com/hitechcloud-vietnam/lua-resty-t1k",
+    homepage = "https://github.com/hitechcloudvn/lua-resty-t1k",
     license = "Apache License 2.0",
-    maintainer = "Xudong Wang <xudong.wang@hitechcloud-vietnam.com>"
+    maintainer = "Xudong Wang <xudong.wang@hitechcloud.vn>"
 }
 
 build = {

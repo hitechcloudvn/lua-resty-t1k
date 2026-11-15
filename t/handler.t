@@ -73,7 +73,7 @@ passed
 --- request
 GET /t
 --- response_body
-{"code": 405, "success":false, "message": "blocked by HiTechCloud HiTechCloud vCWAF Web Application Firewall", "event_id": "c0c039a7c348486eaffd9e2f9846b66b"}
+{"code": 405, "success":false, "message": "blocked by HiTechCloud vCWAF Web Application Firewall", "event_id": "c0c039a7c348486eaffd9e2f9846b66b"}
 --- error_code eval
 "405"
 --- no_error_log

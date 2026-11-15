@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to release (e.g. v1.2.1)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -15,6 +21,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - name: Install Lua
         uses: leafo/gh-actions-lua@v13
@@ -25,8 +33,11 @@ jobs:
       - name: Extract release tag
         id: release_tag
         run: |
-          # Extract the tag name from the ref
-          tag="${GITHUB_REF#refs/tags/}"
+          # Prefer the workflow_dispatch input; fall back to the pushed tag
+          tag="${{ inputs.tag }}"
+          if [ -z "$tag" ]; then
+            tag="${GITHUB_REF#refs/tags/}"
+          fi
           version_without_v="${tag#v}"
           echo "version=${tag}" >> $GITHUB_ENV
           echo "version_without_v=${version_without_v}" >> $GITHUB_ENV
@@ -38,10 +49,21 @@ jobs:
           name: ${{ env.version }}
           draft: false
           prerelease: false
+          generate_release_notes: true
+          body: |
+            ## English
+            Lua implementation of the T1K protocol for [HiTechCloud_vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF). See the [README](https://github.com/hitechcloudvn/lua-resty-t1k#readme) for installation and usage.
+
+            ## Tiếng Việt
+            Triển khai bằng Lua của giao thức T1K cho [HiTechCloud_vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF). Xem [README](https://github.com/hitechcloudvn/lua-resty-t1k#readme) để cài đặt và sử dụng.
 
       - name: Upload to luarocks
         env:
-          LUAROCKS_TOKEN: ${{ secrets.LUAROCKS_TOKEN }}
+          LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
         run: |
+          if [ -z "$LUAROCKS_API_KEY" ]; then
+            echo "LUAROCKS_API_KEY secret is not set - skipping LuaRocks upload"
+            exit 0
+          fi
           luarocks install dkjson
-          luarocks upload rockspec/lua-resty-t1k-${{ env.version_without_v }}-0.rockspec --api-key=${{ secrets.LUAROCKS_API_KEY }}
+          luarocks upload "rockspec/lua-resty-t1k-${version_without_v}-0.rockspec" --api-key="$LUAROCKS_API_KEY"

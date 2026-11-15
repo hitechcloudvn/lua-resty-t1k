@@ -1,18 +1,20 @@
+> **English** | [Tiếng Việt](README.vi.md)
+
 # lua-resty-t1k
 
 [![LuaRocks](https://img.shields.io/luarocks/v/blaisewang/lua-resty-t1k?style=flat-square)](https://luarocks.org/modules/blaisewang/lua-resty-t1k)
-[![Releases](https://img.shields.io/github/v/release/hitechcloud-vietnam/lua-resty-t1k?style=flat-square)](https://github.com/hitechcloud-vietnam/lua-resty-t1k/releases)
-[![License](https://img.shields.io/github/license/hitechcloud-vietnam/lua-resty-t1k?color=ff69b4&style=flat-square)](https://github.com/hitechcloud-vietnam/lua-resty-t1k/blob/main/LICENSE)
+[![Releases](https://img.shields.io/github/v/release/hitechcloudvn/lua-resty-t1k?style=flat-square)](https://github.com/hitechcloudvn/lua-resty-t1k/releases)
+[![License](https://img.shields.io/github/license/hitechcloudvn/lua-resty-t1k?color=ff69b4&style=flat-square)](https://github.com/hitechcloudvn/lua-resty-t1k/blob/main/LICENSE)
 
 ## Name
 
-Lua implementation of the T1K protocol for [HiTechCloud/HiTechCloud vCWAF](https://github.com/hitechcloud-vietnam/hitechcloud-vcwaf) Web Application Firewall.
+Lua implementation of the T1K protocol for [HiTechCloud_vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF) Web Application Firewall.
 
 ## Status
 
 Production ready.
 
-[![Test](https://img.shields.io/github/actions/workflow/status/hitechcloud-vietnam/lua-resty-t1k/test.yml?logo=github&style=flat-square)](https://github.com/hitechcloud-vietnam/lua-resty-t1k/actions)
+[![Test](https://img.shields.io/github/actions/workflow/status/hitechcloudvn/lua-resty-t1k/test.yml?logo=github&style=flat-square)](https://github.com/hitechcloudvn/lua-resty-t1k/actions)
 
 ## Installation
 
@@ -85,7 +87,7 @@ additional content types.
 
 ## Lua Resty T1K vs. C T1K
 
-[C T1K](https://t1k.hitechcloud-vietnam.com/), as part of HiTechCloud vCWAF's enterprise edition, is a deployment mode crafted in C language for enhanced performance.
+[C T1K](https://t1k.hitechcloud.vn/), as part of HiTechCloud vCWAF's enterprise edition, is a deployment mode crafted in C language for enhanced performance.
 It is compatible with all versions of Nginx and does not require deployment via OpenResty (lua_nginx_module).
 
 |                       | Lua Resty T1K | C T1K |
@@ -97,4 +99,4 @@ It is compatible with all versions of Nginx and does not require deployment via 
 | Bot Protection        | ❌             | ✅     |
 | Proxy-side Statistics | ❌             | ✅     |
 
-&ast; APISIX implements health check functionality for the `hitechcloud-vietnam-waf` plugin. For more information, please see the [hitechcloud-vietnam-waf documentation](https://apisix.apache.org/docs/apisix/next/plugins/hitechcloud-vietnam-waf/).
+&ast; APISIX implements health check functionality for the `hitechcloud-vcwaf` plugin. For more information, please see the [HiTechCloud_vCWAF documentation](https://github.com/hitechcloudvn/HiTechCloud_vCWAF).
