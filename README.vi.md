@@ -1,18 +1,24 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="lua-resty-t1k: Thư viện OpenResty hỏi bộ phát hiện HiTechCloud vCWAF cho từng yêu cầu"></p>
 
 # lua-resty-t1k
 
-[![LuaRocks](https://img.shields.io/luarocks/v/blaisewang/lua-resty-t1k?style=flat-square)](https://luarocks.org/modules/blaisewang/lua-resty-t1k)
-[![Releases](https://img.shields.io/github/v/release/hitechcloudvn/lua-resty-t1k?style=flat-square)](https://github.com/hitechcloudvn/lua-resty-t1k/releases)
-[![License](https://img.shields.io/github/license/hitechcloudvn/lua-resty-t1k?color=ff69b4&style=flat-square)](https://github.com/hitechcloudvn/lua-resty-t1k/blob/main/LICENSE)
+[English](README.md) · **Tiếng Việt**
+
+`lua-resty-t1k` hiện thực giao thức T1K bằng Lua. Máy chủ OpenResty gửi header và body của yêu cầu tới dịch vụ phát hiện của [HiTechCloud vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF) rồi chặn những gì bị kết luận là tấn công. Plugin Kong của vCWAF cũng dùng thư viện này.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/lua-resty-t1k-vi.pptx), [PDF](docs/presentation/lua-resty-t1k-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Thư viện có gì: Chỉ vài hàm gọi; block, monitor, off; Socket, IP hoặc tên miền; Dùng lại kết nối; Báo phản hồi; Bỏ qua tệp media"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="access → header_filter → body_filter → log"></p>
 
 ## Tên
 
 Triển khai bằng Lua của giao thức T1K cho [HiTechCloud_vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF) Web Application Firewall.
 
 ## Trạng thái
-
-Sẵn sàng đưa vào sản xuất.
 
 [![Test](https://img.shields.io/github/actions/workflow/status/hitechcloudvn/lua-resty-t1k/test.yml?logo=github&style=flat-square)](https://github.com/hitechcloudvn/lua-resty-t1k/actions)
 
@@ -88,11 +94,19 @@ Nó tương thích với mọi phiên bản Nginx và không bắt buộc triể
 
 |                       | Lua Resty T1K | C T1K |
 |-----------------------|---------------|-------|
-| Phát hiện request     | ✅             | ✅     |
-| Phát hiện phản hồi    | ❌             | ✅     |
-| Kiểm tra sức khỏe*    | ❌             | ✅     |
-| Bảo vệ cookie         | ❌             | ✅     |
-| Bảo vệ bot            | ❌             | ✅     |
-| Thống kê phía proxy   | ❌             | ✅     |
+| Phát hiện request     | Có             | Có     |
+| Phát hiện phản hồi    | Không             | Có     |
+| Kiểm tra sức khỏe*    | Không             | Có     |
+| Bảo vệ cookie         | Không             | Có     |
+| Bảo vệ bot            | Không             | Có     |
+| Thống kê phía proxy   | Không             | Có     |
 
 &ast; APISIX triển khai chức năng kiểm tra sức khỏe cho plugin `hitechcloud-vcwaf`. Để biết thêm thông tin, xem [tài liệu HiTechCloud_vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF).
+
+## Giấy phép
+
+Apache License 2.0, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md)

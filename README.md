@@ -1,18 +1,24 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="lua-resty-t1k: OpenResty library that asks the HiTechCloud vCWAF detector about each request"></p>
 
 # lua-resty-t1k
 
-[![LuaRocks](https://img.shields.io/luarocks/v/blaisewang/lua-resty-t1k?style=flat-square)](https://luarocks.org/modules/blaisewang/lua-resty-t1k)
-[![Releases](https://img.shields.io/github/v/release/hitechcloudvn/lua-resty-t1k?style=flat-square)](https://github.com/hitechcloudvn/lua-resty-t1k/releases)
-[![License](https://img.shields.io/github/license/hitechcloudvn/lua-resty-t1k?color=ff69b4&style=flat-square)](https://github.com/hitechcloudvn/lua-resty-t1k/blob/main/LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
+
+`lua-resty-t1k` implements the T1K protocol in Lua. An OpenResty server can send request headers and body to the [HiTechCloud vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF) detection service and block what it marks as an attack. The Kong plugin for vCWAF is built on the same library.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/lua-resty-t1k-en.pptx), [PDF](docs/presentation/lua-resty-t1k-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the library offers: A few calls; block, monitor, off; Socket, IP or domain; Connection reuse; Response reporting; Media skipped"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="access → header_filter → body_filter → log"></p>
 
 ## Name
 
 Lua implementation of the T1K protocol for [HiTechCloud_vCWAF](https://github.com/hitechcloudvn/HiTechCloud_vCWAF) Web Application Firewall.
 
 ## Status
-
-Production ready.
 
 [![Test](https://img.shields.io/github/actions/workflow/status/hitechcloudvn/lua-resty-t1k/test.yml?logo=github&style=flat-square)](https://github.com/hitechcloudvn/lua-resty-t1k/actions)
 
@@ -92,11 +98,19 @@ It is compatible with all versions of Nginx and does not require deployment via 
 
 |                       | Lua Resty T1K | C T1K |
 |-----------------------|---------------|-------|
-| Request Detection     | ✅             | ✅     |
-| Response Detection    | ❌             | ✅     |
-| Health Checks*        | ❌             | ✅     |
-| Cookie Protection     | ❌             | ✅     |
-| Bot Protection        | ❌             | ✅     |
-| Proxy-side Statistics | ❌             | ✅     |
+| Request Detection     | Yes             | Yes     |
+| Response Detection    | Report only             | Yes     |
+| Health Checks*        | No             | Yes     |
+| Cookie Protection     | No             | Yes     |
+| Bot Protection        | No             | Yes     |
+| Proxy-side Statistics | No             | Yes     |
 
 &ast; APISIX implements health check functionality for the `hitechcloud-vcwaf` plugin. For more information, please see the [HiTechCloud_vCWAF documentation](https://github.com/hitechcloudvn/HiTechCloud_vCWAF).
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md)
